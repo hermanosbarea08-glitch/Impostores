@@ -1,299 +1,197 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>El Impostor</title>
-<meta name="claude:search" content="Juego de fiesta El Impostor en español para pasar un solo móvil. Todos ven la misma palabra secreta menos el impostor. Se vota, se elimina y el impostor puede adivinar la palabra.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;600&display=swap">
-<style>
-/* Una sola columna, una tarjeta secreta por turno */
-:root{--bg:#5b16c9;--card:#fff;--fg:#fff;--ink:#22104a;--muted:#fff;--line:#ffffff80;--accent:#ffe135;--on:#22104a;--bad:#c4005a;--good:#00704a;color-scheme:dark}
-html{background:var(--bg)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(125deg,#5b16c9,#c4127e,#c2410c,#1247c9,#5b16c9);background-size:400% 400%;animation:fondo 14s ease infinite}
-body{background:transparent;color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif}
-main{max-width:440px;margin:0 auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
-h1,h2,.word{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
-h1{font-size:2.6rem}h2{font-size:1.7rem}p{margin:0;color:var(--muted)}
-fieldset{border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:12px;min-width:0}
-legend{font-weight:600}fieldset button{padding:8px;font-size:.95rem}
-label{font-weight:600;display:flex;flex-direction:column;gap:6px}
-form{display:flex;flex-direction:column;gap:12px}
-textarea,select,input:not([type=checkbox]){font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.row{flex-direction:row;align-items:center;gap:10px;font-weight:400}
-button{font:600 1.05rem Inter,system-ui,sans-serif;padding:14px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:var(--on);cursor:pointer}
-button.alt{background:#22104acc;color:var(--fg);border-color:var(--line)}
-button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
-.secret{background:var(--card);color:var(--ink);--muted:#4d3b78;border:5px solid var(--accent);box-shadow:0 12px 30px #0005;border-radius:18px;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;padding:20px}
-.word{font-size:2.4rem;overflow-wrap:anywhere}.bad{color:var(--bad)}.good{color:var(--good)}
-h2.bad,h2.good,h1.bad,h1.good,p.bad:not(:empty){background:#fff;border-radius:14px;padding:10px 14px;text-align:center}
-fieldset{background:#22104a99}
-h1{color:var(--accent);text-shadow:0 4px 0 #22104a;animation:flota 2.5s ease-in-out infinite}
-h1.bad,h1.good{text-shadow:none}h1.bad{color:var(--bad)}h1.good{color:var(--good)}
-main>*{animation:entra .45s cubic-bezier(.2,1.4,.4,1) backwards}
-main>h1{animation:entra .45s backwards,flota 2.5s ease-in-out .5s infinite}
-main>:nth-child(2){animation-delay:.06s}main>:nth-child(3){animation-delay:.12s}main>:nth-child(4){animation-delay:.18s}main>:nth-child(5){animation-delay:.24s}main>:nth-child(n+6){animation-delay:.3s}
-main>.secret.flip{animation:gira .7s ease .3s backwards}
-button{transition:transform .15s,filter .15s}button:hover{filter:brightness(1.12);transform:translateY(-2px)}button:active{transform:scale(.94)}
-.capa{position:fixed;inset:0;z-index:20;background:linear-gradient(135deg,#ffe135,#ff4fa3,#35e0ff)}
-.conf{position:fixed;z-index:21;top:-20px;width:10px;height:16px;pointer-events:none;animation:cae 3s linear forwards}
-@keyframes fondo{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-@keyframes entra{from{opacity:0;transform:translateY(30px) scale(.9)}}
-@keyframes flota{50%{transform:translateY(-8px) rotate(-1.5deg)}}
-@keyframes gira{from{transform:perspective(700px) rotateY(90deg)}}
-@keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
-@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.conf{display:none}}
-</style>
-<main id="app"></main>
-<script>
-const CATS={
-"Navidad":["Turrón","Reyes Magos","Árbol de Navidad","Villancico","Lotería","Polvorón","Roscón","Uvas","Belén","Trineo","Muñeco de nieve","Cabalgata","Papá Noel","Reno","Elfo","Regalo","Calcetín","Chimenea","Estrella","Guirnalda","Bola de Navidad","Nochebuena","Nochevieja","Cotillón","Campanadas","Mazapán","Cava","Cordero","Langostinos","Pandereta","Zambomba","Pastor","Camello","Carta","Carbón","Aguinaldo","Acebo","Muérdago","Espumillón","Mercadillo","Amigo invisible","Anís"],
-"Comida":["Paella","Tortilla de patatas","Gazpacho","Croqueta","Pizza","Sushi","Churros","Jamón","Helado","Lentejas","Aceituna","Palomitas","Hamburguesa","Macarrones","Salmorejo","Empanada","Fabada","Pulpo a la gallega","Albóndigas","Lasaña","Kebab","Tacos","Ensalada","Sopa","Yogur","Queso","Chocolate","Galleta","Tarta","Flan","Sandía","Plátano","Aguacate","Pepino","Cebolla","Ajo","Huevo frito","Bocadillo","Mermelada","Miel","Arroz con leche","Torrija"],
-"Animales":["Pingüino","Jirafa","Pulpo","Murciélago","Canguro","Tiburón","Camello","Búho","Erizo","Delfín","Hormiga","Flamenco","León","Tigre","Elefante","Mono","Cebra","Oso panda","Koala","Lobo","Zorro","Conejo","Ardilla","Caballo","Vaca","Cerdo","Oveja","Gallina","Pato","Loro","Águila","Serpiente","Cocodrilo","Tortuga","Rana","Ballena","Medusa","Cangrejo","Abeja","Mariposa","Araña","Caracol"],
-"Lugares":["Playa","Hospital","Aeropuerto","Biblioteca","Cine","Supermercado","Gimnasio","Museo","Feria","Peluquería","Camping","Colegio","Iglesia","Castillo","Zoo","Acuario","Parque","Piscina","Discoteca","Restaurante","Bar","Hotel","Farmacia","Panadería","Banco","Comisaría","Cárcel","Estación de tren","Gasolinera","Estadio","Teatro","Circo","Parque de atracciones","Universidad","Oficina","Fábrica","Granja","Faro","Puerto","Ascensor","Mercado","Cementerio"],
-"Objetos":["Paraguas","Espejo","Mando a distancia","Cepillo de dientes","Mochila","Reloj","Abanico","Sartén","Llaves","Escalera","Almohada","Tijeras","Cuchara","Tenedor","Vaso","Plancha","Lavadora","Nevera","Microondas","Aspiradora","Escoba","Fregona","Peine","Toalla","Jabón","Vela","Linterna","Martillo","Destornillador","Grapadora","Bolígrafo","Goma de borrar","Cuaderno","Maleta","Cartera","Gafas","Cojín","Sofá","Lámpara","Imán","Cerilla","Globo"],
-"Profesiones":["Bombero","Dentista","Astronauta","Panadero","Profesor","Fontanero","Piloto","Mago","Árbitro","Jardinero","Fotógrafo","Socorrista","Médico","Enfermero","Policía","Cocinero","Camarero","Peluquero","Carpintero","Albañil","Electricista","Mecánico","Abogado","Juez","Periodista","Actor","Cantante","Pintor","Escritor","Arquitecto","Veterinario","Farmacéutico","Cartero","Taxista","Agricultor","Pescador","Carnicero","Florista","Payaso","Detective","Científico","Azafata"],
-"Deportes":["Fútbol","Tenis","Natación","Baloncesto","Esquí","Boxeo","Ciclismo","Surf","Golf","Pádel","Ajedrez","Karate","Balonmano","Voleibol","Rugby","Béisbol","Hockey","Atletismo","Maratón","Gimnasia","Judo","Esgrima","Tiro con arco","Halterofilia","Escalada","Senderismo","Patinaje","Snowboard","Waterpolo","Buceo","Remo","Piragüismo","Vela","Equitación","Fórmula 1","Motociclismo","Skate","Billar","Dardos","Bolos","Ping pong","Bádminton"],
-"Cine y tele":["Palomitas","Tráiler","Doblaje","Concurso","Telediario","Serie","Actor","Subtítulos","Extraterrestre","Vampiro","Superhéroe","Anuncio","Película","Director","Guion","Cámara","Estreno","Taquilla","Butaca","Pantalla","Mando","Presentador","Reportero","Documental","Dibujos animados","Comedia","Terror","Western","Musical","Villano","Héroe","Zombi","Pirata","Ninja","Alfombra roja","Premio","Claqueta","Especialista","Maquillaje","Tertulia","Telenovela","Videoclub"],
-"Música":["Guitarra","Batería","Concierto","Micrófono","Flamenco","Karaoke","Violín","Disco","Festival","Auriculares","Piano","Coro","Flauta","Trompeta","Saxofón","Arpa","Acordeón","Gaita","Castañuelas","Tambor","Ukelele","Bajo","Violonchelo","Trombón","Armónica","Xilófono","Orquesta","Director de orquesta","Ópera","Rap","Rock","Jazz","Reguetón","Pop","Sevillanas","Himno","Nana","Partitura","Vinilo","Radio","Cantautor","Escenario"],
-"Transportes":["Avión","Metro","Patinete","Barco","Globo aerostático","Ambulancia","Tractor","Submarino","Taxi","Cohete","Teleférico","Bicicleta","Coche","Moto","Autobús","Tren","Camión","Furgoneta","Caravana","Tranvía","Helicóptero","Avioneta","Velero","Crucero","Lancha","Canoa","Kayak","Moto de agua","Monopatín","Patines","Trineo","Carruaje","Camión de bomberos","Coche de policía","Grúa","Excavadora","Limusina","Tándem","Parapente","Paracaídas","Funicular","Ferry"],
-"Ropa":["Bufanda","Pijama","Bikini","Corbata","Chanclas","Guantes","Sombrero","Calcetines","Delantal","Chaqueta","Botas","Gafas de sol","Camiseta","Camisa","Pantalón","Vaqueros","Falda","Vestido","Jersey","Sudadera","Abrigo","Chaleco","Traje","Bañador","Calzoncillos","Sujetador","Medias","Zapatos","Zapatillas","Sandalias","Tacones","Gorra","Gorro","Cinturón","Pajarita","Tirantes","Bata","Chándal","Poncho","Kimono","Chubasquero","Peto"],
-"Fiestas":["Cumpleaños","Boda","Carnaval","Feria de Abril","Semana Santa","Fallas","Halloween","Nochevieja","San Fermín","Verbena","Bautizo","Despedida de soltero","Comunión","Graduación","Aniversario","San Valentín","San Juan","Día de Reyes","Día de la Madre","Día del Padre","Año Nuevo","Romería","Tomatina","Procesión","Fuegos artificiales","Piñata","Disfraz","Tarta","Velas","Confeti","Serpentina","Invitación","Brindis","Barbacoa","Fiesta de pijamas","Baile","Orquesta","Caseta","Traje de flamenca","Encierro","Hoguera","Desfile"],
-"Naturaleza":["Volcán","Cascada","Desierto","Arcoíris","Glaciar","Bosque","Terremoto","Isla","Cueva","Tormenta","Río","Girasol","Montaña","Valle","Lago","Mar","Océano","Selva","Pradera","Acantilado","Duna","Pantano","Manantial","Arrecife","Nieve","Lluvia","Granizo","Niebla","Rayo","Huracán","Tornado","Avalancha","Eclipse","Luna","Sol","Cometa","Roble","Palmera","Cactus","Seta","Rosa","Coral"],
-"Tecnología":["Móvil","WiFi","Robot","Dron","Contraseña","Teclado","Videojuego","Cargador","Altavoz","Cámara","Selfi","Emoticono","Ordenador","Tableta","Portátil","Ratón","Pantalla","Impresora","Escáner","Auriculares","Reloj inteligente","Bluetooth","GPS","Internet","Correo electrónico","Aplicación","Virus","Batería","USB","Router","Consola","Mando","Televisor","Satélite","Inteligencia artificial","Código QR","Red social","Videollamada","Buscador","Nube","Antivirus","Proyector"],
-"Colegio":["Pizarra","Tiza","Pupitre","Mochila","Recreo","Examen","Deberes","Profesor","Director","Conserje","Comedor","Excursión","Estuche","Lápiz","Sacapuntas","Regla","Compás","Calculadora","Libro","Agenda","Notas","Chuleta","Mapa","Globo terráqueo","Matemáticas","Historia","Inglés","Música","Gimnasia","Plástica","Biblioteca","Patio","Timbre","Uniforme","Vacaciones","Delegado","Tutoría","Pegamento","Tijeras","Rotulador","Microscopio","Diploma"],
-"Cuerpo humano":["Cabeza","Pelo","Frente","Ceja","Pestaña","Ojo","Nariz","Boca","Lengua","Diente","Oreja","Barbilla","Cuello","Hombro","Codo","Muñeca","Mano","Dedo","Uña","Pecho","Espalda","Ombligo","Cadera","Rodilla","Tobillo","Pie","Talón","Corazón","Pulmón","Cerebro","Estómago","Hígado","Riñón","Hueso","Músculo","Sangre","Piel","Vena","Costilla","Bigote","Barba","Peca"],
-"Cuentos y fantasía":["Dragón","Princesa","Príncipe","Rey","Reina","Bruja","Mago","Hada","Ogro","Duende","Gigante","Enano","Sirena","Unicornio","Fantasma","Vampiro","Hombre lobo","Momia","Caballero","Castillo","Varita","Escoba voladora","Alfombra mágica","Lámpara maravillosa","Genio","Poción","Hechizo","Corona","Espada","Tesoro","Caperucita Roja","Pinocho","Cenicienta","Blancanieves","Peter Pan","Aladín","Los tres cerditos","La bella durmiente","Patito feo","Ratoncito Pérez","Troll","Fénix"],
-"Países":["España","Francia","Italia","Portugal","Alemania","Reino Unido","Irlanda","Grecia","Suiza","Suecia","Noruega","Rusia","Turquía","Egipto","Marruecos","Sudáfrica","Kenia","China","Japón","India","Tailandia","Corea del Sur","Australia","Nueva Zelanda","Estados Unidos","Canadá","México","Cuba","Colombia","Perú","Brasil","Argentina","Chile","Venezuela","Uruguay","Ecuador","Islandia","Holanda","Bélgica","Austria","Polonia","Jamaica"],
-"Verano":["Playa","Sombrilla","Toalla","Crema solar","Bikini","Chanclas","Flotador","Colchoneta","Castillo de arena","Cubo","Pala","Concha","Ola","Medusa","Socorrista","Chiringuito","Helado","Granizado","Sandía","Gazpacho","Paella","Abanico","Ventilador","Aire acondicionado","Siesta","Mosquito","Piscina","Trampolín","Manguito","Gafas de buceo","Tabla de surf","Hamaca","Camping","Tienda de campaña","Verbena","Maleta","Postal","Crucero","Moreno","Quemadura","Nevera portátil","Barbacoa"],
-"Casa":["Cocina","Salón","Dormitorio","Baño","Terraza","Balcón","Garaje","Trastero","Sótano","Ático","Pasillo","Escalera","Ventana","Puerta","Cortina","Persiana","Alfombra","Cuadro","Espejo","Cama","Armario","Mesilla","Sofá","Sillón","Mesa","Silla","Estantería","Ducha","Bañera","Váter","Lavabo","Grifo","Horno","Fregadero","Lavavajillas","Radiador","Chimenea","Timbre","Buzón","Felpudo","Enchufe","Tejado"]
-};
-const app=document.getElementById('app');
-const rand=n=>Math.floor(Math.random()*n);
-let cfg={names:"",cats:[],time:0,imp:1,hint:false},used=[],g;
-try{Object.assign(cfg,JSON.parse(localStorage.getItem('impostor')||'{}'))}catch(e){}
-if(cfg.names==="Ana\nLuis\nMarta\nPablo")cfg.names="";
-function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
-function btn(t,fn,cls){const b=el('button',t,cls);b.type='button';b.onclick=fn;return b}
-// Transiciones entre pantallas, al estilo de las diapositivas
-const quieto=matchMedia('(prefers-reduced-motion:reduce)');
-const T=[
- // barrido de color lateral
- [{transform:'translateX(-101%)'},{transform:'none'},{transform:'translateX(101%)'}],
- // círculo que crece y se encoge
- [{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(150% at 50% 50%)'},{clipPath:'circle(0% at 50% 50%)'}],
- // cortina vertical
- [{transform:'translateY(101%)'},{transform:'none'},{transform:'translateY(-101%)'}],
- // barrido en línea
- [{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 0 100%)'}],
- // zoom con giro
- [{transform:'scale(0) rotate(-180deg)'},{transform:'scale(1.3) rotate(0deg)'},{transform:'scale(0) rotate(180deg)'}],
- // fundido
- [{opacity:0},{opacity:1},{opacity:0}]
-];
-let turno=0,primera=true,tic;
-function show(...n){
-  clearInterval(tic);
-  if(g)n.push(menuBtn());
-  const swap=()=>{app.replaceChildren(...n);scrollTo(0,0)};
-  if(primera||quieto.matches||!app.animate){primera=false;return swap()}
-  const [a,b,c]=T[turno++%T.length],capa=el('div',null,'capa'),o={duration:380,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'};
-  app.inert=true;document.body.append(capa);
-  capa.animate([a,b],o).onfinish=()=>{swap();capa.animate([b,c],o).onfinish=()=>{capa.remove();app.inert=false}};
-}
-function menuBtn(){let sure=false;const b=btn('Volver al menú',()=>{if(sure)return setup();sure=true;b.textContent='Toca otra vez para salir';setTimeout(()=>{sure=false;b.textContent='Volver al menú'},3000)},'alt');return b}
-function confeti(){const c=['#ffe135','#ff4fa3','#35e0ff','#6dff8b','#fff'];for(let i=0;i<70;i++){const e=el('i',null,'conf');e.style.cssText=`left:${rand(100)}%;background:${c[i%5]};animation-delay:${Math.random()}s`;document.body.append(e);setTimeout(()=>e.remove(),4200)}}
-function field(t,c){const l=el('label',t);l.append(c);return l}
-function select(id,opts,val){const s=el('select');s.id=id;opts.forEach(o=>s.add(new Option(o,o)));s.value=val;return s}
-
-// Pantallas de salas: formularios y navegación de regreso al menú.
 function sinOnline(){
   const leerSalas=()=>{
-    try{return JSON.parse(localStorage.getItem('impostor_rooms')||'{}')}catch(e){return {}}
+    try{return JSON.parse(localStorage.getItem('impostor_rooms')||'{}')}
+    catch(e){return {}}
   };
+
   const guardarSalas=rooms=>{
-    try{localStorage.setItem('impostor_rooms',JSON.stringify(rooms));return true}
-    catch(e){return false}
+    try{
+      localStorage.setItem('impostor_rooms',JSON.stringify(rooms));
+      return true;
+    }catch(e){return false}
   };
+
   const crear=()=>{
     const rooms=leerSalas();
     let code;
-    do{code=String(Math.floor(100000+Math.random()*900000))}while(rooms[code]);
-    rooms[code]={created:Date.now(),config:cfg,players:[]};
+    do{
+      code=String(Math.floor(100000+Math.random()*900000));
+    }while(rooms[code]);
+
+    rooms[code]={
+      created:Date.now(),
+      config:cfg,
+      players:[]
+    };
+
     if(!guardarSalas(rooms)){
-      show(el('h1','No se pudo crear la sala'),el('p','El navegador no permite guardar la sala. Revisa el almacenamiento disponible.'),btn('Volver',setup,'alt'));
+      alert('No se pudo crear la sala');
       return;
     }
+
     const codeEl=el('h2',code);
     codeEl.style.cssText='font-size:2.2rem;letter-spacing:.18em';
-    const info=el('p','Comparte este código. Importante: esta versión guarda las salas en este navegador; para jugar desde móviles diferentes hace falta conectar un servidor online.');
+
     const lista=el('div');
+
     const actualizar=()=>{
       const actual=leerSalas()[code];
       lista.replaceChildren(el('h2','Jugadores en la sala'));
-      if(!actual){lista.append(el('p','La sala ya no está disponible.'));return}
+
+      if(!actual)return;
+
       const jugadores=actual.players||[];
-      if(!jugadores.length)lista.append(el('p','Todavía no se ha unido nadie.'));
-      jugadores.forEach(n=>lista.append(el('p','• '+n)));
+
+      if(!jugadores.length){
+        lista.append(el('p','Todavía no hay jugadores.'));
+      }
+
+      jugadores.forEach(n=>{
+        lista.append(el('p','• '+n));
+      });
     };
+
     actualizar();
-    const alCambiar=e=>{if(e.key==='impostor_rooms')actualizar()};
+
+    const alCambiar=e=>{
+      if(e.key==='impostor_rooms')actualizar();
+    };
+
     window.addEventListener('storage',alCambiar);
-    show(el('h1','Sala creada'),el('p','Comparte este código:','good'),codeEl,info,lista,
+
+    show(
+      el('h1','Sala creada'),
+      el('p','Comparte este código:'),
+      codeEl,
+      lista,
       btn('Actualizar lista',actualizar,'alt'),
-      btn('Volver al menú',()=>{window.removeEventListener('storage',alCambiar);setup()},'alt'));
+      btn('Volver al menú',()=>{
+        window.removeEventListener('storage',alCambiar);
+        setup();
+      },'alt')
+    );
   };
+
   const unirse=()=>{
     const inp=el('input');
-    inp.type='text';inp.inputMode='numeric';inp.maxLength=6;
-    inp.placeholder='Código de la sala';inp.autocomplete='off';
-    inp.style.cssText='font-size:1.2rem;text-align:center;letter-spacing:.12em';
+    inp.maxLength=6;
+    inp.placeholder='Código de la sala';
+    inp.inputMode='numeric';
+
     const nota=el('p','','bad');
+
     const entrar=()=>{
-      const code=inp.value.replace(/\s/g,'');
-      if(!/^\d{6}$/.test(code)){nota.textContent='Introduce un código de 6 cifras.';return}
-      const rooms=leerSalas();
-      if(!rooms[code]){
-        nota.textContent='No existe esa sala en este navegador. Si la sala se creó en otro móvil, hace falta un servidor online para conectarlos.';
+      const code=inp.value.trim();
+
+      if(!/^\d{6}$/.test(code)){
+        nota.textContent='Introduce un código de 6 cifras.';
         return;
       }
+
+      const rooms=leerSalas();
+
+      if(!rooms[code]){
+        nota.textContent='No existe esa sala en este navegador.';
+        return;
+      }
+
       const nombre=el('input');
-      nombre.type='text';nombre.maxLength=24;
-      nombre.placeholder='Escribe tu nombre';nombre.autocomplete='name';
-      nombre.style.cssText='font-size:1.2rem;text-align:center';
+      nombre.maxLength=24;
+      nombre.placeholder='Escribe tu nombre';
+
       const estado=el('p','','bad');
       const lista=el('div');
+
+      let unido=false;
+
       const actualizar=()=>{
         const actual=leerSalas()[code];
+
         lista.replaceChildren(el('h2','Jugadores en la sala'));
-        if(!actual){lista.append(el('p','La sala ya no existe.'));return}
-        const jugadores=actual.players||[];
-        if(!jugadores.length)lista.append(el('p','Todavía no hay jugadores.'));
-        jugadores.forEach(n=>lista.append(el('p','• '+n)));
+
+        if(!actual)return;
+
+        (actual.players||[]).forEach(n=>{
+          lista.append(el('p','• '+n));
+        });
       };
-      let unido=false;
+
       const meter=()=>{
         if(unido)return;
+
         const n=nombre.value.trim();
-        if(!n){estado.className='bad';estado.textContent='Escribe tu nombre para entrar.';return}
-        const actuales=leerSalas();
-        if(!actuales[code]){estado.className='bad';estado.textContent='La sala ya no existe.';return}
-        actuales[code].players=actuales[code].players||[];
-        if(actuales[code].players.some(x=>x.toLocaleLowerCase()===n.toLocaleLowerCase())){
-          estado.className='bad';estado.textContent='Ese nombre ya está en la lista. Elige otro.';return;
+
+        if(!n){
+          estado.textContent='Escribe tu nombre.';
+          return;
         }
+
+        const actuales=leerSalas();
+
+        if(!actuales[code]){
+          estado.textContent='La sala ya no existe.';
+          return;
+        }
+
+        actuales[code].players=
+          actuales[code].players||[];
+
+        if(actuales[code].players.some(
+          x=>x.toLowerCase()===n.toLowerCase()
+        )){
+          estado.textContent='Ese nombre ya está ocupado.';
+          return;
+        }
+
         actuales[code].players.push(n);
-        if(!guardarSalas(actuales)){estado.className='bad';estado.textContent='No se pudo guardar tu entrada. Inténtalo otra vez.';return}
+
+        if(!guardarSalas(actuales)){
+          estado.textContent='Error al guardar tu entrada.';
+          return;
+        }
+
         unido=true;
         nombre.disabled=true;
-        estado.className='good';estado.textContent='¡Te has unido a la sala!';
+
+        estado.className='good';
+        estado.textContent='¡Te has unido a la sala!';
+
         actualizar();
       };
-      const alCambiar=e=>{if(e.key==='impostor_rooms')actualizar()};
-      window.addEventListener('storage',alCambiar);
-      actualizar();
-      show(el('h1','Entrar en sala'),el('p','Código: '+code),
-        field('Tu nombre',nombre),btn('Entrar',meter),estado,lista,
-        el('p','La lista se actualiza entre pestañas del mismo navegador. Para conectar móviles distintos se necesita un servidor online.'),
-        btn('Volver al menú',()=>{window.removeEventListener('storage',alCambiar);setup()},'alt'));
-    };
-    show(el('h1','Unirse a sala'),field('Código de la sala',inp),
-      btn('Buscar sala',entrar),nota,btn('Volver al menú',setup,'alt'));
-  };
-  return[btn('Crear sala',crear),btn('Unirse a sala',unirse)];
-}
-function setup(msg){
-  g=null;
-  const leer=()=>{cfg={names:ta.value,cats:boxes.filter(b=>b.checked).map(b=>b.value),imp:+imp.value,time:+tm.value,hint:h.checked};try{localStorage.setItem('impostor',JSON.stringify(cfg))}catch(e){}return cfg};
-  const ta=el('textarea');ta.id='names';ta.rows=6;ta.value=cfg.names;ta.placeholder='Introduce los nombres';
-  const imp=select('imp',['1','2'],String(cfg.imp));
-  const fs=el('fieldset');fs.append(el('legend','Categorías'));
-  const boxes=Object.keys(CATS).map(c=>{const l=el('label',null,'row'),b=el('input');b.type='checkbox';b.value=c;b.checked=!cfg.cats.length||cfg.cats.includes(c);l.append(b,c);fs.append(l);return b});
-  const all=v=>boxes.forEach(b=>b.checked=v);
-  fs.append(btn('Todas',()=>all(true),'alt'),btn('Ninguna',()=>all(false),'alt'));
-  const tm=el('select');tm.id='time';[[0,'Sin tiempo'],[30,'30 segundos'],[60,'1 minuto'],[120,'2 minutos'],[180,'3 minutos'],[300,'5 minutos']].forEach(([v,t])=>tm.add(new Option(t,v)));tm.value=cfg.time;
-  const h=el('input');h.type='checkbox';h.id='hint';h.checked=cfg.hint;
-  const hl=el('label',null,'row');hl.append(h,'El impostor ve la categoría');
-  show(el('h1','El Impostor'),el('p','Todos ven la misma palabra menos el impostor. Se juega pasando un solo móvil.'),
-    ...(window.botonesOnline?window.botonesOnline(leer):sinOnline()),
-    field('Jugadores (un nombre por línea)',ta),fs,field('Impostores',imp),field('Tiempo por ronda',tm),hl,
-    el('p',msg||'',"bad"),
-    btn('Repartir palabra',()=>{
-      leer();
-      const names=cfg.names.split('\n').map(s=>s.trim()).filter(Boolean);
-      if(names.length<3)return setup('Hacen falta al menos 3 jugadores.');
-      if(cfg.imp===2&&names.length<5)return setup('Para 2 impostores hacen falta al menos 5 jugadores.');
-      if(!cfg.cats.length)return setup('Elegid al menos una categoría.');
-      start(names);
-    }));
-}
-function start(names){
-  const cat=cfg.cats[rand(cfg.cats.length)];
-  let pool=CATS[cat].filter(w=>!used.includes(w));if(!pool.length)pool=CATS[cat];
-  const word=pool[rand(pool.length)];used.push(word);
-  const players=names.map(n=>({n,imp:false,out:false}));
-  let k=cfg.imp;while(k){const p=players[rand(players.length)];if(!p.imp){p.imp=true;k--}}
-  for(let i=players.length-1;i>0;i--){const j=rand(i+1);[players[i],players[j]]=[players[j],players[i]]}
-  g={names,cat,word,players,round:1};
-  deal(0);
-}
-function deal(i){
-  if(i>=g.players.length){g.first=g.players[rand(g.players.length)].n;return empieza()}
-  const p=g.players[i],box=el('div',null,'secret');
-  box.append(el('p','Pasa el móvil a'),el('div',p.n,'word'),el('p','Que nadie más mire.'));
-  show(box,btn('Ver mi palabra',()=>{
-    const box=el('div',null,'secret flip');
-    if(p.imp){box.append(el('div','Eres el impostor','word bad'),el('p','Disimula y adivina la palabra.'));if(cfg.hint)box.append(el('p','Categoría: '+g.cat))}
-    else box.append(el('p','La palabra es'),el('div',g.word,'word'));
-    show(box,btn('Ocultar y pasar',()=>deal(i+1)));
-  }));
-}
-function empieza(){
-  const box=el('div',null,'secret flip');box.append(el('p','Empieza diciendo palabras'),el('div',g.first,'word'));
-  show(el('h2','Ya tenéis todos la palabra'),box,btn('Empezar la ronda',round));
-}
-function reloj(){
-  if(g.tr!==g.round){g.tr=g.round;g.fin=Date.now()+cfg.time*1000}
-  const box=el('div',null,'secret'),t=el('div','','word');
-  const pintar=()=>{const q=Math.max(0,Math.ceil((g.fin-Date.now())/1000));t.textContent=q?Math.floor(q/60)+':'+String(q%60).padStart(2,'0'):'¡Tiempo! A votar';t.classList.toggle('bad',q<=10)};
-  pintar();box.append(t,btn('+30 segundos',()=>{g.fin=Math.max(Date.now(),g.fin)+30000;pintar()}));
-  return{box,pintar};
-}
-function round(){
-  const r=cfg.time?reloj():null;
-  show(el('h2','Ronda '+g.round),
-    el('p',(g.round===1?'Empieza '+g.first+'. ':'')+'Cada uno dice una sola palabra relacionada. Después, debatid y votad.'),
-    ...(r?[r.box]:[]),
-    el('h2','¿A quién elimináis?'),
-    ...g.players.filter(p=>!p.out).map(p=>btn(p.n,()=>confirmOut(p),'alt')),
-    btn('Nadie (empate), otra ronda',()=>{g.round++;round()},'alt'));
-  if(r)tic=setInterval(r.pintar,250);
-}
-function confirmOut(p){
-  show(el('h2','¿Eliminar a '+p.n+'?'),btn('Sí, eliminar',()=>eliminate(p)),btn('Volver a la votación',round,'alt'));
-}
-function eliminate(p){
-  p.out=true;
-  const alive=g.players.filter(x=>!x.out),imps=alive.filter(x=>x.imp).length;
-  const title=el('h2',p.n+(p.imp?' era impostor':' no era impostor'),p.imp?'good':'bad');
-  if(p.imp&&!imps)return adivinar(p,title);
-  const fallos=g.players.filter(x=>x.out&&!x.imp).length;
-  if(fallos>=3||alive.length===imps)return show(title,btn('Ver resultado',()=>end(true)));
-  show(title,el('p','La partida sigue. Inocentes eliminados: '+fallos+' de 3.'),btn('Siguiente ronda',()=>{g.round++;round()}));
-}
-const limpia=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/^\s*(el|la|los|las|un|una)\s+/,'').replace(/[^a-z0-9]/g,'');
-function adivinar(p,title){
-  const f=el('form'),inp=el('input'),ok=el('button','Comprobar');
-  inp.id='guess';inp.placeholder='Escribe la palabra';inp.autocomplete='off';inp.required=true;inp.setAttribute('aria-label','Escribe la palabra');
-  ok.type='submit';f.append(inp,ok);
-  f.onsubmit=e=>{e.preventDefault();if(!limpia(inp.value))return;end(limpia(inp.value)===limpia(g.word),inp.value.trim())};
-  show(title,el('p',p.n+', última oportunidad: escribe cuál crees que es la palabra.'),f);
-}
-function end(impWins,intento){
-  const who=g.players.filter(p=>p.imp).map(p=>p.n).join(' y ');
-  show(el('h1',impWins?(cfg.imp>1?'Ganan los impostores':'Gana el impostor'):'Gana el grupo',impWins?'bad':'good'),
-    el('p','Impostor: '+who),el('p','Palabra: '+g.word),...(intento?[el('p','El impostor escribió: '+intento)]:[]),
-    btn('Otra partida',()=>start(g.names)),btn('Cambiar jugadores',()=>setup(),'alt'));
-  confeti();
-}
-setup();
-</script>
 
-</body></html>
+      const alCambiar=e=>{
+        if(e.key==='impostor_rooms')actualizar();
+      };
+
+      window.addEventListener('storage',alCambiar);
+
+      actualizar();
+
+      show(
+        el('h1','Entrar en sala'),
+        el('p','Código: '+code),
+        field('Tu nombre',nombre),
+        btn('Entrar',meter),
+        estado,
+        lista,
+        btn('Volver al menú',()=>{
+          window.removeEventListener('storage',alCambiar);
+          setup();
+        },'alt')
+      );
+    };
+
+    show(
+      el('h1','Unirse a sala'),
+      field('Código de la sala',inp),
+      btn('Buscar sala',entrar),
+      nota,
+      btn('Volver al menú',setup,'alt')
+    );
+  };
+
+  return [
+    btn('Crear sala',crear),
+    btn('Unirse a sala',unirse)
+  ];
+}
